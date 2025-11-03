@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/backend/">
+    <Project Path="MockPlayFab.CloudScript/MockPlayFab.CloudScript.csproj" />
+    <Project Path="MockPlayFab.Server/MockPlayFab.Server.csproj" />
+    <Project Path="MockPlayFab.Tests/MockPlayFab.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="../tools/content-validator/ContentValidator.csproj" />
+  </Folder>
+</Solution>
