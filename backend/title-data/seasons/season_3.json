@@ -1,0 +1,190 @@
+{
+  "seasonId": "season_3",
+  "name": "Spring Kickoff",
+  "startsAt": "2026-02-12T00:00:00Z",
+  "endsAt": "2026-04-09T00:00:00Z",
+  "premiumPassItemId": "premium_pass_s3",
+  "xpPerTier": 100,
+  "tiers": [
+    {
+      "tier": 1,
+      "free": [
+        {
+          "type": "Coins",
+          "amount": 100
+        }
+      ],
+      "premium": [
+        {
+          "type": "Gems",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "tier": 2,
+      "free": [
+        {
+          "type": "Coins",
+          "amount": 150
+        }
+      ],
+      "premium": [
+        {
+          "type": "Coins",
+          "amount": 300
+        }
+      ]
+    },
+    {
+      "tier": 3,
+      "free": [
+        {
+          "type": "Gems",
+          "amount": 5
+        }
+      ],
+      "premium": [
+        {
+          "type": "Gems",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "tier": 4,
+      "free": [
+        {
+          "type": "BallSkin",
+          "itemId": "ball_s3_petal"
+        }
+      ],
+      "premium": [
+        {
+          "type": "Coins",
+          "amount": 300
+        }
+      ]
+    },
+    {
+      "tier": 5,
+      "free": [
+        {
+          "type": "Coins",
+          "amount": 200
+        }
+      ],
+      "premium": [
+        {
+          "type": "Gems",
+          "amount": 15
+        }
+      ]
+    },
+    {
+      "tier": 6,
+      "free": [
+        {
+          "type": "Coins",
+          "amount": 200
+        }
+      ],
+      "premium": [
+        {
+          "type": "BallSkin",
+          "itemId": "ball_s3_rainbow"
+        }
+      ]
+    },
+    {
+      "tier": 7,
+      "free": [
+        {
+          "type": "Gems",
+          "amount": 5
+        }
+      ],
+      "premium": [
+        {
+          "type": "Coins",
+          "amount": 400
+        }
+      ]
+    },
+    {
+      "tier": 8,
+      "free": [
+        {
+          "type": "Kit",
+          "itemId": "kit_s3_bloom"
+        }
+      ],
+      "premium": [
+        {
+          "type": "Gems",
+          "amount": 20
+        }
+      ]
+    },
+    {
+      "tier": 9,
+      "free": [
+        {
+          "type": "Coins",
+          "amount": 250
+        }
+      ],
+      "premium": [
+        {
+          "type": "Coins",
+          "amount": 500
+        }
+      ]
+    },
+    {
+      "tier": 10,
+      "free": [
+        {
+          "type": "Coins",
+          "amount": 250
+        }
+      ],
+      "premium": [
+        {
+          "type": "Kit",
+          "itemId": "kit_s3_bloom_gold"
+        }
+      ]
+    },
+    {
+      "tier": 11,
+      "free": [
+        {
+          "type": "Gems",
+          "amount": 10
+        }
+      ],
+      "premium": [
+        {
+          "type": "Gems",
+          "amount": 25
+        }
+      ]
+    },
+    {
+      "tier": 12,
+      "free": [
+        {
+          "type": "Coins",
+          "amount": 500
+        }
+      ],
+      "premium": [
+        {
+          "type": "Gems",
+          "amount": 50
+        }
+      ]
+    }
+  ]
+}
