@@ -1,0 +1,28 @@
+# .NET
+bin/
+obj/
+TestResults/
+*.user
+
+# Mock backend data
+backend/MockPlayFab.Server/data/
+
+# Unity
+client/[Ll]ibrary/
+client/[Tt]emp/
+client/[Ll]ogs/
+client/[Uu]ser[Ss]ettings/
+client/[Oo]bj/
+client/[Bb]uild/
+client/*.csproj
+client/*.sln
+client/*.slnx
+
+# CI output
+ci/results/
+
+# IDEs
+.vs/
+.idea/
+.vscode/
+.DS_Store
