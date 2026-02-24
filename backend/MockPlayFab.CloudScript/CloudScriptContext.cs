@@ -1,10 +1,13 @@
 using System.Text.Json;
+using MockPlayFab.CloudScript.Versioning;
 
 namespace MockPlayFab.CloudScript;
 
 public sealed class CloudScriptContext
 {
     public required string PlayFabId { get; init; }
+
+    public required ClientVersion ClientVersion { get; init; }
 
     public required IServerApi Server { get; init; }
 }

@@ -31,6 +31,7 @@ internal static class CloudScriptEndpoint
         var context = new CloudScriptContext
         {
             PlayFabId = playFabId,
+            ClientVersion = http.Request.GetClientVersion(),
             Server = server,
         };
 

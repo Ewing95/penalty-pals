@@ -34,6 +34,15 @@ public sealed class PlayerRepository(Db db)
             : null;
     }
 
+    public async Task RecordClientVersionAsync(string playFabId, string? clientVersion)
+    {
+        await using var connection = await db.OpenAsync();
+        await connection.Command(
+                "UPDATE Players SET LastClientVersion = $version WHERE PlayFabId = $id",
+                ("$version", clientVersion), ("$id", playFabId))
+            .ExecuteNonQueryAsync();
+    }
+
     public async Task<string> CreateSessionAsync(string playFabId)
     {
         var ticket = $"{playFabId}-{Guid.NewGuid():N}";
