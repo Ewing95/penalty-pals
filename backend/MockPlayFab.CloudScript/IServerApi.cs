@@ -19,4 +19,10 @@ public interface IServerApi
     Task GrantRewardsAsync(string playFabId, IReadOnlyList<Reward> rewards, string source);
 
     Task<bool> SubtractUserVirtualCurrencyAsync(string playFabId, string currencyCode, int amount);
+
+    /// <summary>
+    /// Records a claim in the ledger. Returns null when the claim is new, or the grants JSON
+    /// stored by the first claim when the key already exists.
+    /// </summary>
+    Task<string?> TryRecordClaimAsync(string playFabId, string claimKey, string grantsJson);
 }

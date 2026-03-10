@@ -10,6 +10,7 @@ internal sealed class ServerApi(
     TitleDataStore titleData,
     UserDataRepository userData,
     EconomyRepository economy,
+    ClaimLedger ledger,
     MockLatency latency) : IServerApi
 {
     public Task<T?> GetTitleDataAsync<T>(string key)
@@ -49,4 +50,7 @@ internal sealed class ServerApi(
 
     public Task<bool> SubtractUserVirtualCurrencyAsync(string playFabId, string currencyCode, int amount) =>
         economy.TrySubtractCurrencyAsync(playFabId, currencyCode, amount);
+
+    public Task<string?> TryRecordClaimAsync(string playFabId, string claimKey, string grantsJson) =>
+        ledger.TryRecordAsync(playFabId, claimKey, grantsJson);
 }

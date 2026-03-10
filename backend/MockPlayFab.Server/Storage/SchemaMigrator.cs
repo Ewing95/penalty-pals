@@ -40,6 +40,20 @@ internal static class SchemaMigrator
         );
         CREATE INDEX IX_Inventory_PlayFabId ON Inventory (PlayFabId);
         """,
+
+        // 2: 2.4, analytics asked for the last client version per player
+        "ALTER TABLE Players ADD COLUMN LastClientVersion TEXT;",
+
+        // 3: 2.4, claim ledger for event rewards
+        """
+        CREATE TABLE ClaimLedger (
+            PlayFabId   TEXT NOT NULL,
+            ClaimKey    TEXT NOT NULL,
+            GrantsJson  TEXT NOT NULL,
+            CreatedAt   TEXT NOT NULL,
+            PRIMARY KEY (PlayFabId, ClaimKey)
+        );
+        """,
     ];
 
     public static void Run(Db db)

@@ -32,6 +32,7 @@ public sealed class TitleDataStore(string rootPath)
         var data = new Dictionary<string, string>(StringComparer.Ordinal)
         {
             [TitleDataKeys.Config] = File.ReadAllText(Path.Combine(RootPath, "config.json")),
+            [TitleDataKeys.Events] = File.ReadAllText(Path.Combine(RootPath, "events.json")),
         };
         foreach (var file in Directory.GetFiles(Path.Combine(RootPath, "seasons"), "*.json"))
             data[Path.GetFileNameWithoutExtension(file)] = File.ReadAllText(file);

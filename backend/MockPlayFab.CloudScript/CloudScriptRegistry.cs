@@ -15,6 +15,7 @@ public sealed class CloudScriptRegistry(IEnumerable<ICloudScriptFunction> functi
     [
         new ReportMatchResult(),
         new ClaimSeasonReward(),
+        new ClaimEventReward(),
         new GrantDailyBonus(),
     ];
 }

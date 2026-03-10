@@ -32,6 +32,7 @@ internal static class ClientEndpoints
             return PlayFabResults.Error(400, "AccountNotFound", 1001, "User not found");
 
         var (playFabId, newlyCreated) = player.Value;
+        await players.RecordClientVersionAsync(playFabId, http.Request.GetRawClientVersion());
         var ticket = await players.CreateSessionAsync(playFabId);
 
         return PlayFabResults.Ok(new { SessionTicket = ticket, PlayFabId = playFabId, NewlyCreated = newlyCreated });
@@ -42,13 +43,14 @@ internal static class ClientEndpoints
         if (await http.GetPlayFabIdAsync(players) is null)
             return PlayFabResults.NotAuthenticated();
 
+        var version = http.Request.GetClientVersion();
         var keys = request?.Keys is { Count: > 0 } requested ? requested : titleData.All.Keys.ToList();
 
         var data = new Dictionary<string, string>();
         foreach (var key in keys)
         {
             if (titleData.Get(key) is { } value)
-                data[key] = value;
+                data[key] = TitleDataFilter.Apply(key, value, version);
         }
 
         return PlayFabResults.Ok(new { Data = data });

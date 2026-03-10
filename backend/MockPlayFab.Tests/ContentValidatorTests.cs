@@ -19,9 +19,9 @@ public sealed class ContentValidatorTests : IDisposable
 
     public void Dispose() => Directory.Delete(_copy, recursive: true);
 
-    private void EditSeason3(Action<JsonNode> edit)
+    private void EditSeason4(Action<JsonNode> edit)
     {
-        var path = Path.Combine(_copy, "seasons", "season_3.json");
+        var path = Path.Combine(_copy, "seasons", "season_4.json");
         var season = JsonNode.Parse(File.ReadAllText(path))!;
         edit(season);
         File.WriteAllText(path, season.ToJsonString());
@@ -38,7 +38,7 @@ public sealed class ContentValidatorTests : IDisposable
     [Fact]
     public void UnknownRewardType_IsAnError()
     {
-        EditSeason3(s => s["tiers"]![0]!["free"]![0]!["type"] = "Trophy");
+        EditSeason4(s => s["tiers"]![0]!["free"]![0]!["type"] = "Trophy");
 
         var report = TitleDataValidator.Validate(_copy);
 
@@ -48,7 +48,7 @@ public sealed class ContentValidatorTests : IDisposable
     [Fact]
     public void UnknownRewardType_IsAWarning_WhenAllowed()
     {
-        EditSeason3(s => s["tiers"]![0]!["free"]![0]!["type"] = "Trophy");
+        EditSeason4(s => s["tiers"]![0]!["free"]![0]!["type"] = "Trophy");
 
         var report = TitleDataValidator.Validate(_copy, new ValidatorOptions(AllowUnknownTypes: true));
 
@@ -59,7 +59,7 @@ public sealed class ContentValidatorTests : IDisposable
     [Fact]
     public void ItemMissingFromCatalog_IsAnError()
     {
-        EditSeason3(s => s["tiers"]![7]!["free"]![0]!["itemId"] = "kit_does_not_exist");
+        EditSeason4(s => s["tiers"]![7]!["free"]![0]!["itemId"] = "kit_does_not_exist");
 
         var report = TitleDataValidator.Validate(_copy);
 
@@ -69,7 +69,7 @@ public sealed class ContentValidatorTests : IDisposable
     [Fact]
     public void TiersOutOfOrder_IsAnError()
     {
-        EditSeason3(s => s["tiers"]![2]!["tier"] = 9);
+        EditSeason4(s => s["tiers"]![2]!["tier"] = 9);
 
         var report = TitleDataValidator.Validate(_copy);
 

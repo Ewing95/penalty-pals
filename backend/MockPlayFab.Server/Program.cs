@@ -18,6 +18,7 @@ builder.Services.AddSingleton(sp => TitleDataStore.FromConfiguration(
 builder.Services.AddSingleton<PlayerRepository>();
 builder.Services.AddSingleton<UserDataRepository>();
 builder.Services.AddSingleton<EconomyRepository>();
+builder.Services.AddSingleton<ClaimLedger>();
 builder.Services.AddSingleton<IServerApi, ServerApi>();
 builder.Services.AddSingleton(new CloudScriptRegistry(CloudScriptRegistry.All()));
 
