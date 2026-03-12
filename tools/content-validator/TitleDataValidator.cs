@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
 
 namespace ContentValidator;
 
@@ -19,7 +20,7 @@ public sealed class ValidationReport
 }
 
 /// <summary>Checks the title-data folder before LiveOps publish it. Run by CI on every build.</summary>
-public static class TitleDataValidator
+public static partial class TitleDataValidator
 {
     public static readonly IReadOnlyList<string> KnownRewardTypes = ["Coins", "Gems", "Kit", "BallSkin"];
 
@@ -29,6 +30,9 @@ public static class TitleDataValidator
         ["BallSkin"] = "ballskin",
     };
 
+    [GeneratedRegex(@"^\d+\.\d+$")]
+    private static partial Regex VersionPattern();
+
     public static ValidationReport Validate(string root, ValidatorOptions? options = null)
     {
         options ??= new ValidatorOptions();
@@ -37,6 +41,7 @@ public static class TitleDataValidator
         var catalog = LoadCatalog(root, report);
         var seasonIds = ValidateSeasons(root, catalog, options, report);
         ValidateConfig(root, seasonIds, report);
+        ValidateEvents(root, catalog, options, report);
 
         return report;
     }
@@ -131,6 +136,39 @@ public static class TitleDataValidator
             report.Errors.Add("config.json: activeSeasonId is missing");
         else if (!seasonIds.Contains(active))
             report.Errors.Add($"config.json: activeSeasonId '{active}' has no file in seasons/");
+
+        var forceUpdate = Text(config["forceUpdateBelow"]);
+        if (forceUpdate is not null && !VersionPattern().IsMatch(forceUpdate))
+            report.Errors.Add($"config.json: forceUpdateBelow '{forceUpdate}' must look like 2.4");
+    }
+
+    private static void ValidateEvents(string root, Dictionary<string, string> catalog, ValidatorOptions options, ValidationReport report)
+    {
+        if (Load(root, "events.json", report) is not JsonArray events)
+            return;
+
+        var ids = new HashSet<string>();
+        foreach (var ev in events)
+        {
+            var eventId = Text(ev?["eventId"]);
+            var where = $"events.json '{eventId}'";
+            if (eventId is null || !ids.Add(eventId))
+                report.Errors.Add($"{where}: eventId is missing or duplicated");
+            if ((Number(ev?["goalWins"]) ?? 0) <= 0)
+                report.Errors.Add($"{where}: goalWins must be a positive number");
+
+            var minVersion = Text(ev?["minClientVersion"]);
+            if (minVersion is not null && !VersionPattern().IsMatch(minVersion))
+                report.Errors.Add($"{where}: minClientVersion '{minVersion}' must look like 2.5");
+
+            if (ev?["rewards"] is not JsonArray { Count: > 0 } rewards)
+            {
+                report.Errors.Add($"{where}: rewards must be a non-empty array");
+                continue;
+            }
+            foreach (var reward in rewards)
+                ValidateReward(reward, where, catalog, options, report);
+        }
     }
 
     private static void ValidateReward(JsonNode? reward, string where, Dictionary<string, string> catalog, ValidatorOptions options, ValidationReport report)
