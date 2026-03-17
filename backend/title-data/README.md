@@ -1,6 +1,6 @@
 # Title data
 
-Each file here becomes a PlayFab title data key: `config.json` → `config`,
+Each file here becomes a PlayFab title data key: `config.json` → `config`, `events.json` → `events`,
 `seasons/season_N.json` → `season_N`. `catalog.json` is the item catalog.
 
 ## New season

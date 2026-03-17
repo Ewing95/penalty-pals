@@ -1,0 +1,17 @@
+[
+  {
+    "eventId": "weekend_cup",
+    "name": "Weekend Cup",
+    "goalWins": 5,
+    "rewards": [
+      {
+        "type": "Coins",
+        "amount": 500
+      },
+      {
+        "type": "Gems",
+        "amount": 10
+      }
+    ]
+  }
+]

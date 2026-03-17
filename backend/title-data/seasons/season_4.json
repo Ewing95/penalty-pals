@@ -1,9 +1,9 @@
 {
-  "seasonId": "season_3",
-  "name": "Spring Kickoff",
-  "startsAt": "2026-02-12T00:00:00Z",
-  "endsAt": "2026-04-09T00:00:00Z",
-  "premiumPassItemId": "premium_pass_s3",
+  "seasonId": "season_4",
+  "name": "Rooftop League",
+  "startsAt": "2026-04-09T00:00:00Z",
+  "endsAt": "2026-06-04T00:00:00Z",
+  "premiumPassItemId": "premium_pass_s4",
   "xpPerTier": 100,
   "tiers": [
     {
@@ -56,7 +56,7 @@
       "free": [
         {
           "type": "BallSkin",
-          "itemId": "ball_s3_petal"
+          "itemId": "ball_s4_brick"
         }
       ],
       "premium": [
@@ -92,7 +92,7 @@
       "premium": [
         {
           "type": "BallSkin",
-          "itemId": "ball_s3_rainbow"
+          "itemId": "ball_s4_skyline"
         }
       ]
     },
@@ -116,7 +116,7 @@
       "free": [
         {
           "type": "Kit",
-          "itemId": "kit_s3_bloom"
+          "itemId": "kit_s4_city"
         }
       ],
       "premium": [
@@ -152,7 +152,7 @@
       "premium": [
         {
           "type": "Kit",
-          "itemId": "kit_s3_bloom_gold"
+          "itemId": "kit_s4_city_gold"
         }
       ]
     },

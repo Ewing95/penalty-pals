@@ -1,4 +1,6 @@
 {
-  "activeSeasonId": "season_3",
+  "activeSeasonId": "season_4",
+  "eventsEnabled": true,
+  "forceUpdateBelow": "2.4",
   "maintenance": false
 }

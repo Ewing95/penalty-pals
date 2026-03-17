@@ -6,5 +6,10 @@
   {"ItemId": "ball_s3_rainbow", "DisplayName": "Rainbow Ball", "ItemClass": "ballskin", "VirtualCurrencyPrices": {}},
   {"ItemId": "kit_s3_bloom", "DisplayName": "Bloom Kit", "ItemClass": "kit", "VirtualCurrencyPrices": {}},
   {"ItemId": "kit_s3_bloom_gold", "DisplayName": "Gold Bloom Kit", "ItemClass": "kit", "VirtualCurrencyPrices": {}},
-  {"ItemId": "premium_pass_s3", "DisplayName": "Season 3 Pass", "ItemClass": "premium_pass", "VirtualCurrencyPrices": {"GM": 500}}
+  {"ItemId": "ball_s4_brick", "DisplayName": "Brick Ball", "ItemClass": "ballskin", "VirtualCurrencyPrices": {}},
+  {"ItemId": "ball_s4_skyline", "DisplayName": "Skyline Ball", "ItemClass": "ballskin", "VirtualCurrencyPrices": {}},
+  {"ItemId": "kit_s4_city", "DisplayName": "City Kit", "ItemClass": "kit", "VirtualCurrencyPrices": {}},
+  {"ItemId": "kit_s4_city_gold", "DisplayName": "Gold City Kit", "ItemClass": "kit", "VirtualCurrencyPrices": {}},
+  {"ItemId": "premium_pass_s3", "DisplayName": "Season 3 Pass", "ItemClass": "premium_pass", "VirtualCurrencyPrices": {"GM": 500}},
+  {"ItemId": "premium_pass_s4", "DisplayName": "Season 4 Pass", "ItemClass": "premium_pass", "VirtualCurrencyPrices": {"GM": 500}}
 ]
