@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using NUnit.Framework;
+using PenaltyPals.App;
 using PenaltyPals.Backend;
 using UnityEngine;
 
@@ -48,13 +49,29 @@ namespace PenaltyPals.Tests
         }
 
         [Test]
-        public void SendsSessionHeader()
+        public void SendsVersionAndSessionHeaders()
         {
             _client.SessionTicket = "ticket-1";
 
             Run(_client.Send("/Client/GetTitleData", "{}", _ => { }, _ => { }));
 
+            Assert.AreEqual(AppVersion.Current, _transport.Sent[0]["X-Client-Version"]);
             Assert.AreEqual("ticket-1", _transport.Sent[0]["X-Authorization"]);
+        }
+
+        [Test]
+        public void ErrorEnvelope_CallsOnError()
+        {
+            _transport.Response = new TransportResponse
+            {
+                StatusCode = 400,
+                Body = "{\"code\":400,\"status\":\"BadRequest\",\"error\":\"InvalidParams\",\"errorCode\":1000,\"errorMessage\":\"Bad\"}",
+            };
+            BackendError error = null;
+
+            Run(_client.Send("/Client/PurchaseItem", "{}", _ => Assert.Fail("unexpected success"), e => error = e));
+
+            Assert.AreEqual("InvalidParams", error.Code);
         }
     }
 }

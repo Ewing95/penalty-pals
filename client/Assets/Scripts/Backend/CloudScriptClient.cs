@@ -1,6 +1,5 @@
 using System;
 using Newtonsoft.Json.Linq;
-using PenaltyPals.UI;
 
 namespace PenaltyPals.Backend
 {
@@ -21,7 +20,7 @@ namespace PenaltyPals.Backend
                 var error = data["Error"];
                 if (error != null && error.Type != JTokenType.Null)
                 {
-                    Popups.ShowBlockingError((string)error["Message"]);
+                    onError?.Invoke(new BackendError { HttpStatus = 200, Code = (string)error["Error"], Message = (string)error["Message"] });
                     return;
                 }
                 onResult?.Invoke(data["FunctionResult"]);

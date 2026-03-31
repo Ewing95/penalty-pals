@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using PenaltyPals.App;
-using PenaltyPals.UI;
 using UnityEngine;
 
 namespace PenaltyPals.Backend
@@ -31,6 +30,7 @@ namespace PenaltyPals.Backend
                 var headers = new Dictionary<string, string>
                 {
                     ["Content-Type"] = "application/json",
+                    ["X-Client-Version"] = AppVersion.Current,
                 };
                 if (!string.IsNullOrEmpty(SessionTicket))
                     headers["X-Authorization"] = SessionTicket;
@@ -49,7 +49,7 @@ namespace PenaltyPals.Backend
                 if (result.Error != null)
                 {
                     Log.Warn("POST " + path + " failed: " + result.Error);
-                    Popups.ShowBlockingError("Something went wrong. Please restart the game.");
+                    onError?.Invoke(result.Error);
                     yield break;
                 }
 
