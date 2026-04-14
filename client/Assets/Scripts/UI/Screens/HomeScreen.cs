@@ -18,6 +18,8 @@ namespace PenaltyPals.UI.Screens
             UIFactory.Button(column, "Play", () => Router.Show(ScreenId.Match), 200);
             UIFactory.Button(column, "Season Pass", () => Router.Show(ScreenId.SeasonPass));
             UIFactory.Button(column, "Shop", () => Router.Show(ScreenId.Shop));
+            if (AppServices.TitleData.Config.eventsEnabled)
+                UIFactory.Button(column, "Events", () => Router.Show(ScreenId.Events));
 
             UIFactory.Label(column, "v" + AppVersion.Current, 32, UIFactory.Muted);
 

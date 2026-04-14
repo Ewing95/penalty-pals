@@ -11,6 +11,7 @@ namespace PenaltyPals.UI
         Match,
         SeasonPass,
         Shop,
+        Events,
     }
 
     public abstract class GameScreen
@@ -37,6 +38,7 @@ namespace PenaltyPals.UI
             { ScreenId.Match, () => new MatchScreen() },
             { ScreenId.SeasonPass, () => new SeasonPassScreen() },
             { ScreenId.Shop, () => new ShopScreen() },
+            { ScreenId.Events, () => new EventsScreen() },
         };
 
         private GameScreen _current;
