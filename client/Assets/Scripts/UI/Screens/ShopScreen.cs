@@ -1,7 +1,6 @@
 using System.Linq;
 using PenaltyPals.App;
 using PenaltyPals.Data;
-using PenaltyPals.Services;
 using UnityEngine;
 
 namespace PenaltyPals.UI.Screens
@@ -44,7 +43,7 @@ namespace PenaltyPals.UI.Screens
 
         private void Buy(CatalogItem item, string currency)
         {
-            LegacyStoreManager.Instance.Purchase(item.ItemId, currency, item.VirtualCurrencyPrices[currency],
+            AppServices.Store.Buy(item, currency,
                 () => Router.Show(ScreenId.Shop),
                 reason => Popups.Toast(reason == "InsufficientFunds" ? "Not enough currency." : "Purchase failed (" + reason + ")."));
         }

@@ -6,7 +6,7 @@ using PenaltyPals.Backend;
 namespace PenaltyPals.Services
 {
     /// <summary>
-    /// Buys catalog items with virtual currency. Used by the shop and the season pass.
+    /// The store from 1.x. StoreService replaced it for the shop screen.
     /// </summary>
     public class LegacyStoreManager
     {
