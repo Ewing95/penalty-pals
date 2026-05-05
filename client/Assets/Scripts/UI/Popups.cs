@@ -18,6 +18,14 @@ namespace PenaltyPals.UI
             UIFactory.Label(overlay, message, 44);
         }
 
+        public static void ShowForceUpdate()
+        {
+            var overlay = Overlay("ForceUpdate");
+            UIFactory.Label(overlay, "Update required", 64, UIFactory.Accent);
+            UIFactory.Label(overlay, "A new version of Penalty Pals is available. Please update to keep playing.", 44);
+            UIFactory.Button(overlay, "Update", () => Application.OpenURL("https://example.com/penalty-pals/store"));
+        }
+
         public static void ShowRewards(string title, IList<Reward> rewards)
         {
             var overlay = Overlay("Rewards");
