@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.4.1 (2026-05-12)
+
+- Events, starting with the Weekend Cup.
+- Every request sends `X-Client-Version`.
+- Force update prompt.
+- The shop uses `StoreService`.
+- Backend errors no longer block the game; screens show a short message instead.
+
 ## 2.3.2 (2026-02-03)
 
 - Season pass, shop and matches against the backend.

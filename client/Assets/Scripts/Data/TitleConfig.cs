@@ -7,6 +7,8 @@ namespace PenaltyPals.Data
     public class TitleConfig
     {
         public string activeSeasonId;
+        public bool eventsEnabled;
+        public string forceUpdateBelow;
         public bool maintenance;
     }
 }

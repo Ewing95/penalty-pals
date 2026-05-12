@@ -26,6 +26,8 @@ namespace PenaltyPals.App
             AppServices.Catalog = new CatalogService(backend);
             AppServices.Inventory = new InventoryService(backend);
             AppServices.SeasonPass = new SeasonPassService(backend, AppServices.CloudScript);
+            AppServices.Store = new StoreService(backend);
+            AppServices.Events = new EventService(backend, AppServices.CloudScript);
             LegacyStoreManager.Instance.Backend = backend;
 
             _router.Show(ScreenId.Loading);
@@ -37,6 +39,12 @@ namespace PenaltyPals.App
             new LoginService(AppServices.Backend).Login(() =>
                 AppServices.TitleData.Load(() =>
                 {
+                    if (ForceUpdateCheck.IsRequired(AppServices.TitleData.Config))
+                    {
+                        Popups.ShowForceUpdate();
+                        return;
+                    }
+
                     AppServices.Catalog.Load(() =>
                         AppServices.Inventory.Refresh(() =>
                             AppServices.SeasonPass.Refresh(() =>
