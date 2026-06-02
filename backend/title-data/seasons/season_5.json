@@ -1,0 +1,190 @@
+{
+  "seasonId": "season_5",
+  "name": "Beach Cup",
+  "startsAt": "2026-06-04T00:00:00Z",
+  "endsAt": "2026-08-06T00:00:00Z",
+  "premiumPassItemId": "premium_pass_s5",
+  "xpPerTier": 100,
+  "tiers": [
+    {
+      "tier": 1,
+      "free": [
+        {
+          "type": "Coins",
+          "amount": 100
+        }
+      ],
+      "premium": [
+        {
+          "type": "Gems",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "tier": 2,
+      "free": [
+        {
+          "type": "Coins",
+          "amount": 150
+        }
+      ],
+      "premium": [
+        {
+          "type": "Coins",
+          "amount": 300
+        }
+      ]
+    },
+    {
+      "tier": 3,
+      "free": [
+        {
+          "type": "Gems",
+          "amount": 5
+        }
+      ],
+      "premium": [
+        {
+          "type": "Gems",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "tier": 4,
+      "free": [
+        {
+          "type": "BallSkin",
+          "itemId": "ball_s5_sand"
+        }
+      ],
+      "premium": [
+        {
+          "type": "Coins",
+          "amount": 300
+        }
+      ]
+    },
+    {
+      "tier": 5,
+      "free": [
+        {
+          "type": "Coins",
+          "amount": 200
+        }
+      ],
+      "premium": [
+        {
+          "type": "Gems",
+          "amount": 15
+        }
+      ]
+    },
+    {
+      "tier": 6,
+      "free": [
+        {
+          "type": "Coins",
+          "amount": 200
+        }
+      ],
+      "premium": [
+        {
+          "type": "BallSkin",
+          "itemId": "ball_s5_wave"
+        }
+      ]
+    },
+    {
+      "tier": 7,
+      "free": [
+        {
+          "type": "Gems",
+          "amount": 5
+        }
+      ],
+      "premium": [
+        {
+          "type": "Coins",
+          "amount": 400
+        }
+      ]
+    },
+    {
+      "tier": 8,
+      "free": [
+        {
+          "type": "Kit",
+          "itemId": "kit_s5_surf"
+        }
+      ],
+      "premium": [
+        {
+          "type": "Gems",
+          "amount": 20
+        }
+      ]
+    },
+    {
+      "tier": 9,
+      "free": [
+        {
+          "type": "Coins",
+          "amount": 250
+        }
+      ],
+      "premium": [
+        {
+          "type": "Coins",
+          "amount": 500
+        }
+      ]
+    },
+    {
+      "tier": 10,
+      "free": [
+        {
+          "type": "Coins",
+          "amount": 250
+        }
+      ],
+      "premium": [
+        {
+          "type": "Kit",
+          "itemId": "kit_s5_surf_gold"
+        }
+      ]
+    },
+    {
+      "tier": 11,
+      "free": [
+        {
+          "type": "Gems",
+          "amount": 10
+        }
+      ],
+      "premium": [
+        {
+          "type": "Gems",
+          "amount": 25
+        }
+      ]
+    },
+    {
+      "tier": 12,
+      "free": [
+        {
+          "type": "Coins",
+          "amount": 500
+        }
+      ],
+      "premium": [
+        {
+          "type": "Gems",
+          "amount": 50
+        }
+      ]
+    }
+  ]
+}

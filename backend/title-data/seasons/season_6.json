@@ -1,9 +1,9 @@
 {
-  "seasonId": "season_4",
-  "name": "Rooftop League",
-  "startsAt": "2026-04-09T00:00:00Z",
-  "endsAt": "2026-06-04T00:00:00Z",
-  "premiumPassItemId": "premium_pass_s4",
+  "seasonId": "season_6",
+  "name": "Frozen Cup",
+  "startsAt": "2026-08-06T00:00:00Z",
+  "endsAt": "2026-10-01T00:00:00Z",
+  "premiumPassItemId": "premium_pass_s6",
   "xpPerTier": 100,
   "tiers": [
     {
@@ -56,7 +56,7 @@
       "free": [
         {
           "type": "BallSkin",
-          "itemId": "ball_s4_brick"
+          "itemId": "ball_s6_frost"
         }
       ],
       "premium": [
@@ -92,7 +92,7 @@
       "premium": [
         {
           "type": "BallSkin",
-          "itemId": "ball_s4_skyline"
+          "itemId": "ball_s6_aurora"
         }
       ]
     },
@@ -116,7 +116,7 @@
       "free": [
         {
           "type": "Kit",
-          "itemId": "kit_s4_city"
+          "itemId": "kit_s6_ice"
         }
       ],
       "premium": [
@@ -152,7 +152,7 @@
       "premium": [
         {
           "type": "Kit",
-          "itemId": "kit_s4_city_gold"
+          "itemId": "kit_s6_ice_gold"
         }
       ]
     },
