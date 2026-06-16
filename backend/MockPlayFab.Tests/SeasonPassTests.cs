@@ -9,7 +9,7 @@ public class SeasonPassTests(PenaltyPalsFactory factory) : IClassFixture<Penalty
     {
         var player = await PlayerClient.LoginAsync(factory.CreateClient());
 
-        var data = await player.CloudScriptAsync("ClaimSeasonReward", new { seasonId = "season_4", tier = 1, track = "free" });
+        var data = await player.CloudScriptAsync("ClaimSeasonReward", new { seasonId = "season_6", tier = 1, track = "free" });
 
         Assert.Equal("granted", data.GetProperty("FunctionResult").GetProperty("status").GetString());
         Assert.Equal(100, await player.CurrencyAsync("CO"));
@@ -19,9 +19,9 @@ public class SeasonPassTests(PenaltyPalsFactory factory) : IClassFixture<Penalty
     public async Task ClaimSameTierAgain_ReturnsAlreadyClaimed()
     {
         var player = await PlayerClient.LoginAsync(factory.CreateClient());
-        await player.CloudScriptAsync("ClaimSeasonReward", new { seasonId = "season_4", tier = 1, track = "free" });
+        await player.CloudScriptAsync("ClaimSeasonReward", new { seasonId = "season_6", tier = 1, track = "free" });
 
-        var data = await player.CloudScriptAsync("ClaimSeasonReward", new { seasonId = "season_4", tier = 1, track = "free" });
+        var data = await player.CloudScriptAsync("ClaimSeasonReward", new { seasonId = "season_6", tier = 1, track = "free" });
 
         Assert.Equal("already_claimed", data.GetProperty("FunctionResult").GetProperty("status").GetString());
     }
@@ -31,7 +31,7 @@ public class SeasonPassTests(PenaltyPalsFactory factory) : IClassFixture<Penalty
     {
         var player = await PlayerClient.LoginAsync(factory.CreateClient());
 
-        var data = await player.CloudScriptAsync("ClaimSeasonReward", new { seasonId = "season_4", tier = 4, track = "free" });
+        var data = await player.CloudScriptAsync("ClaimSeasonReward", new { seasonId = "season_6", tier = 4, track = "free" });
 
         Assert.Equal("tier_locked", data.GetProperty("Error").GetProperty("Error").GetString());
     }
@@ -52,7 +52,7 @@ public class SeasonPassTests(PenaltyPalsFactory factory) : IClassFixture<Penalty
     {
         var player = await PlayerClient.LoginAsync(factory.CreateClient());
 
-        var data = await player.CloudScriptAsync("ClaimSeasonReward", new { seasonId = "season_4", tier = 1, track = "premium" });
+        var data = await player.CloudScriptAsync("ClaimSeasonReward", new { seasonId = "season_6", tier = 1, track = "premium" });
 
         Assert.Equal("premium_required", data.GetProperty("Error").GetProperty("Error").GetString());
     }
@@ -63,10 +63,24 @@ public class SeasonPassTests(PenaltyPalsFactory factory) : IClassFixture<Penalty
         var player = await PlayerClient.LoginAsync(factory.CreateClient());
         await player.AdminAsync("/Admin/AddUserVirtualCurrency", new { player.PlayFabId, VirtualCurrency = "GM", Amount = 500 });
 
-        var purchase = await player.PostAsync("/Client/PurchaseItem", new { ItemId = "premium_pass_s4", VirtualCurrency = "GM", Price = 500 });
+        var purchase = await player.PostAsync("/Client/PurchaseItem", new { ItemId = "premium_pass_s6", VirtualCurrency = "GM", Price = 500 });
         Assert.Equal(200, purchase.GetProperty("code").GetInt32());
 
-        var data = await player.CloudScriptAsync("ClaimSeasonReward", new { seasonId = "season_4", tier = 1, track = "premium" });
+        var data = await player.CloudScriptAsync("ClaimSeasonReward", new { seasonId = "season_6", tier = 1, track = "premium" });
+        Assert.Equal("granted", data.GetProperty("FunctionResult").GetProperty("status").GetString());
+        Assert.Equal(10, await player.CurrencyAsync("GM"));
+    }
+
+    [Fact]
+    public async Task UnlockPremiumPass_TakesGemsAndUnlocksPremiumTrack()
+    {
+        var player = await PlayerClient.LoginAsync(factory.CreateClient());
+        await player.AdminAsync("/Admin/AddUserVirtualCurrency", new { player.PlayFabId, VirtualCurrency = "GM", Amount = 500 });
+
+        var unlock = await player.CloudScriptAsync("UnlockPremiumPass", new { });
+        Assert.Equal("unlocked", unlock.GetProperty("FunctionResult").GetProperty("status").GetString());
+
+        var data = await player.CloudScriptAsync("ClaimSeasonReward", new { seasonId = "season_6", tier = 1, track = "premium" });
         Assert.Equal("granted", data.GetProperty("FunctionResult").GetProperty("status").GetString());
         Assert.Equal(10, await player.CurrencyAsync("GM"));
     }
@@ -77,11 +91,11 @@ public class SeasonPassTests(PenaltyPalsFactory factory) : IClassFixture<Penalty
         var player = await PlayerClient.LoginAsync(factory.CreateClient());
         await player.AdminAsync("/Admin/SetSeasonXp", new { player.PlayFabId, Xp = 700 });
 
-        await player.CloudScriptAsync("ClaimSeasonReward", new { seasonId = "season_4", tier = 8, track = "free" });
+        await player.CloudScriptAsync("ClaimSeasonReward", new { seasonId = "season_6", tier = 8, track = "free" });
 
         var inventory = await player.PostAsync("/Client/GetUserInventory", new { });
         var items = inventory.GetProperty("data").GetProperty("Inventory").EnumerateArray()
             .Select(i => i.GetProperty("ItemId").GetString());
-        Assert.Contains("kit_s4_city", items);
+        Assert.Contains("kit_s6_ice", items);
     }
 }

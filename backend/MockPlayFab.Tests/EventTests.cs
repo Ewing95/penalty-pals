@@ -31,4 +31,15 @@ public class EventTests(PenaltyPalsFactory factory) : IClassFixture<PenaltyPalsF
         Assert.Equal("granted", second.GetProperty("FunctionResult").GetProperty("status").GetString());
         Assert.Equal(500, await player.CurrencyAsync("CO"));
     }
+
+    [Fact]
+    public async Task GatedEvent_IsNotClaimableFromOlderClient()
+    {
+        var player = await PlayerClient.LoginAsync(factory.CreateClient(), "2.4");
+        await WinAsync(player, 10);
+
+        var data = await player.CloudScriptAsync("ClaimEventReward", new { eventId = "golden_boot" });
+
+        Assert.Equal("event_missing", data.GetProperty("Error").GetProperty("Error").GetString());
+    }
 }

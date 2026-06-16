@@ -17,5 +17,6 @@ public sealed class CloudScriptRegistry(IEnumerable<ICloudScriptFunction> functi
         new ClaimSeasonReward(),
         new ClaimEventReward(),
         new GrantDailyBonus(),
+        new UnlockPremiumPass(),
     ];
 }

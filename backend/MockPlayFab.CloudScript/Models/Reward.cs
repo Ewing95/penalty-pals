@@ -17,6 +17,7 @@ public static class RewardTypes
     public const string Gems = "Gems";
     public const string Kit = "Kit";
     public const string BallSkin = "BallSkin";
+    public const string Celebration = "Celebration";
 
     public static bool IsCurrency(string type) => type is Coins or Gems;
 
