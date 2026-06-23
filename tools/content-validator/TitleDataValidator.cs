@@ -22,12 +22,13 @@ public sealed class ValidationReport
 /// <summary>Checks the title-data folder before LiveOps publish it. Run by CI on every build.</summary>
 public static partial class TitleDataValidator
 {
-    public static readonly IReadOnlyList<string> KnownRewardTypes = ["Coins", "Gems", "Kit", "BallSkin"];
+    public static readonly IReadOnlyList<string> KnownRewardTypes = ["Coins", "Gems", "Kit", "BallSkin", "Celebration"];
 
     private static readonly Dictionary<string, string> ItemClassByRewardType = new()
     {
         ["Kit"] = "kit",
         ["BallSkin"] = "ballskin",
+        ["Celebration"] = "celebration",
     };
 
     [GeneratedRegex(@"^\d+\.\d+$")]
