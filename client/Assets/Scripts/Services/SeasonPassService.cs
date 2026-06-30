@@ -78,11 +78,11 @@ namespace PenaltyPals.Services
                 return;
             }
 
-            LegacyStoreManager.Instance.Purchase(Season.PremiumPassItemId, "GM", price.Value, () =>
+            _cloudScript.Execute("UnlockPremiumPass", null, result =>
             {
                 Progress.Premium = true;
-                onDone();
-            }, onFailed);
+                AppServices.Inventory.Refresh(onDone);
+            }, error => onFailed(error.Code == "insufficient_funds" ? "InsufficientFunds" : error.Code));
         }
     }
 }
