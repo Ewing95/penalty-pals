@@ -11,6 +11,7 @@ namespace PenaltyPals.Tests
         [TestCase("{\"type\":\"Gems\",\"amount\":5}", RewardType.Gems)]
         [TestCase("{\"type\":\"Kit\",\"itemId\":\"kit_s7_neon\"}", RewardType.Kit)]
         [TestCase("{\"type\":\"BallSkin\",\"itemId\":\"ball_s7_glow\"}", RewardType.BallSkin)]
+        [TestCase("{\"type\":\"Celebration\",\"itemId\":\"celeb_robot\"}", RewardType.Celebration)]
         public void ParsesKnownRewardTypes(string json, RewardType expected)
         {
             var reward = JsonConvert.DeserializeObject<Reward>(json);

@@ -10,6 +10,7 @@ namespace PenaltyPals.Data
         Gems,
         Kit,
         BallSkin,
+        Celebration,
     }
 
     public class Reward

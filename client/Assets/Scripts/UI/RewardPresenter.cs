@@ -18,6 +18,8 @@ namespace PenaltyPals.UI
                     return "Kit: " + ItemName(reward);
                 case RewardType.BallSkin:
                     return "Ball: " + ItemName(reward);
+                case RewardType.Celebration:
+                    return "Celebration: " + ItemName(reward);
                 default:
                     throw new ArgumentOutOfRangeException(nameof(reward), reward.Type, "Unknown reward type");
             }

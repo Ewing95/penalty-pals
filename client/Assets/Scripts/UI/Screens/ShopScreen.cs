@@ -7,7 +7,7 @@ namespace PenaltyPals.UI.Screens
 {
     public class ShopScreen : GameScreen
     {
-        private static readonly string[] ShopClasses = { "kit", "ballskin" };
+        private static readonly string[] ShopClasses = { "kit", "ballskin", "celebration" };
 
         public override void Build(RectTransform root)
         {
