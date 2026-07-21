@@ -18,7 +18,9 @@ The season's `startsAt`/`endsAt` only drive the countdown in the client. The sea
 | Type | Needs |
 |---|---|
 | `Coins`, `Gems` | `amount` |
-| `Kit`, `BallSkin` | `itemId` from the catalog, with the matching item class |
+| `Kit`, `BallSkin`, `Celebration` | `itemId` from the catalog, with the matching item class |
+
+Celebrations only go in events with `"minClientVersion": "2.5"`. Older clients can't show them.
 
 ## "Unknown reward type"
 

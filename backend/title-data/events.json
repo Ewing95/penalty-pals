@@ -13,5 +13,21 @@
         "amount": 10
       }
     ]
+  },
+  {
+    "eventId": "golden_boot",
+    "name": "Golden Boot",
+    "minClientVersion": "2.5",
+    "goalWins": 10,
+    "rewards": [
+      {
+        "type": "Celebration",
+        "itemId": "celeb_robot"
+      },
+      {
+        "type": "Gems",
+        "amount": 30
+      }
+    ]
   }
 ]

@@ -10,6 +10,18 @@
   {"ItemId": "ball_s4_skyline", "DisplayName": "Skyline Ball", "ItemClass": "ballskin", "VirtualCurrencyPrices": {}},
   {"ItemId": "kit_s4_city", "DisplayName": "City Kit", "ItemClass": "kit", "VirtualCurrencyPrices": {}},
   {"ItemId": "kit_s4_city_gold", "DisplayName": "Gold City Kit", "ItemClass": "kit", "VirtualCurrencyPrices": {}},
+  {"ItemId": "ball_s5_sand", "DisplayName": "Sand Ball", "ItemClass": "ballskin", "VirtualCurrencyPrices": {}},
+  {"ItemId": "ball_s5_wave", "DisplayName": "Wave Ball", "ItemClass": "ballskin", "VirtualCurrencyPrices": {}},
+  {"ItemId": "kit_s5_surf", "DisplayName": "Surf Kit", "ItemClass": "kit", "VirtualCurrencyPrices": {}},
+  {"ItemId": "kit_s5_surf_gold", "DisplayName": "Gold Surf Kit", "ItemClass": "kit", "VirtualCurrencyPrices": {}},
+  {"ItemId": "ball_s6_frost", "DisplayName": "Frost Ball", "ItemClass": "ballskin", "VirtualCurrencyPrices": {}},
+  {"ItemId": "ball_s6_aurora", "DisplayName": "Aurora Ball", "ItemClass": "ballskin", "VirtualCurrencyPrices": {}},
+  {"ItemId": "kit_s6_ice", "DisplayName": "Ice Kit", "ItemClass": "kit", "VirtualCurrencyPrices": {}},
+  {"ItemId": "kit_s6_ice_gold", "DisplayName": "Gold Ice Kit", "ItemClass": "kit", "VirtualCurrencyPrices": {}},
+  {"ItemId": "celeb_knee_slide", "DisplayName": "Knee Slide", "ItemClass": "celebration", "VirtualCurrencyPrices": {"GM": 100}},
+  {"ItemId": "celeb_robot", "DisplayName": "The Robot", "ItemClass": "celebration", "VirtualCurrencyPrices": {}},
   {"ItemId": "premium_pass_s3", "DisplayName": "Season 3 Pass", "ItemClass": "premium_pass", "VirtualCurrencyPrices": {"GM": 500}},
-  {"ItemId": "premium_pass_s4", "DisplayName": "Season 4 Pass", "ItemClass": "premium_pass", "VirtualCurrencyPrices": {"GM": 500}}
+  {"ItemId": "premium_pass_s4", "DisplayName": "Season 4 Pass", "ItemClass": "premium_pass", "VirtualCurrencyPrices": {"GM": 500}},
+  {"ItemId": "premium_pass_s5", "DisplayName": "Season 5 Pass", "ItemClass": "premium_pass", "VirtualCurrencyPrices": {"GM": 500}},
+  {"ItemId": "premium_pass_s6", "DisplayName": "Season 6 Pass", "ItemClass": "premium_pass", "VirtualCurrencyPrices": {"GM": 500}}
 ]
