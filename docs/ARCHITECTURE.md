@@ -1,6 +1,6 @@
 # Architecture
 
-Last updated for 2.4.
+Last updated for 2.5.
 
 ## Overview
 
@@ -17,19 +17,18 @@ follow PlayFab's, so the client code is the same against both.
 - `BackendClient` sends every request. It adds `X-Authorization` and `X-Client-Version` and retries once when a
   request times out.
 - `AppServices` gives screens access to the services.
-- Purchases go through `StoreService`. `LegacyStoreManager` is the 1.x store; nothing has used it since 2.4 and it
-  can be deleted next time someone is in there.
+- Shop purchases go through `StoreService`.
 - Title data is read once at boot. The season definition is parsed with Newtonsoft, the config with JsonUtility.
 
 ## Backend
 
-- CloudScript functions: `ReportMatchResult`, `ClaimSeasonReward`, `ClaimEventReward`,
-  `GrantDailyBonus`.
+- CloudScript functions: `ReportMatchResult`, `ClaimSeasonReward`, `ClaimEventReward`, `GrantDailyBonus`,
+  `UnlockPremiumPass`.
 - Season progress lives in the player's read-only data under `season_progress`. Event wins under `event_progress`.
 - Event rewards are recorded in the `ClaimLedger` table before they're granted (2.4). Season rewards check the
   `claimed` list in `season_progress`.
-- Premium pass: bought with `/Client/PurchaseItem` like any catalog item. The server unlocks the premium track when
-  the item is the active season's pass.
+- Premium pass: `UnlockPremiumPass` (2.5) takes the gems and unlocks the premium track. `/Client/PurchaseItem` is
+  only used by the shop.
 
 ## Client versions
 
