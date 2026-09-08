@@ -18,10 +18,15 @@
   {"ItemId": "ball_s6_aurora", "DisplayName": "Aurora Ball", "ItemClass": "ballskin", "VirtualCurrencyPrices": {}},
   {"ItemId": "kit_s6_ice", "DisplayName": "Ice Kit", "ItemClass": "kit", "VirtualCurrencyPrices": {}},
   {"ItemId": "kit_s6_ice_gold", "DisplayName": "Gold Ice Kit", "ItemClass": "kit", "VirtualCurrencyPrices": {}},
+  {"ItemId": "ball_s7_glow", "DisplayName": "Glow Ball", "ItemClass": "ballskin", "VirtualCurrencyPrices": {}},
+  {"ItemId": "ball_s7_disco", "DisplayName": "Disco Ball", "ItemClass": "ballskin", "VirtualCurrencyPrices": {"GM": 150}},
+  {"ItemId": "kit_s7_neon", "DisplayName": "Neon Kit", "ItemClass": "kit", "VirtualCurrencyPrices": {}},
+  {"ItemId": "kit_s7_neon_gold", "DisplayName": "Gold Neon Kit", "ItemClass": "kit", "VirtualCurrencyPrices": {}},
   {"ItemId": "celeb_knee_slide", "DisplayName": "Knee Slide", "ItemClass": "celebration", "VirtualCurrencyPrices": {"GM": 100}},
   {"ItemId": "celeb_robot", "DisplayName": "The Robot", "ItemClass": "celebration", "VirtualCurrencyPrices": {}},
   {"ItemId": "premium_pass_s3", "DisplayName": "Season 3 Pass", "ItemClass": "premium_pass", "VirtualCurrencyPrices": {"GM": 500}},
   {"ItemId": "premium_pass_s4", "DisplayName": "Season 4 Pass", "ItemClass": "premium_pass", "VirtualCurrencyPrices": {"GM": 500}},
   {"ItemId": "premium_pass_s5", "DisplayName": "Season 5 Pass", "ItemClass": "premium_pass", "VirtualCurrencyPrices": {"GM": 500}},
-  {"ItemId": "premium_pass_s6", "DisplayName": "Season 6 Pass", "ItemClass": "premium_pass", "VirtualCurrencyPrices": {"GM": 500}}
+  {"ItemId": "premium_pass_s6", "DisplayName": "Season 6 Pass", "ItemClass": "premium_pass", "VirtualCurrencyPrices": {"GM": 500}},
+  {"ItemId": "premium_pass_s7", "DisplayName": "Season 7 Pass", "ItemClass": "premium_pass", "VirtualCurrencyPrices": {"GM": 500}}
 ]

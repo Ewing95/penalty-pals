@@ -1,9 +1,9 @@
 {
-  "seasonId": "season_5",
-  "name": "Beach Cup",
-  "startsAt": "2026-06-04T00:00:00Z",
-  "endsAt": "2026-08-06T00:00:00Z",
-  "premiumPassItemId": "premium_pass_s5",
+  "seasonId": "season_7",
+  "name": "Neon Nights",
+  "startsAt": "2026-10-01T00:00:00Z",
+  "endsAt": "2026-11-26T00:00:00Z",
+  "premiumPassItemId": "premium_pass_s7",
   "xpPerTier": 100,
   "tiers": [
     {
@@ -56,7 +56,7 @@
       "free": [
         {
           "type": "BallSkin",
-          "itemId": "ball_s5_sand"
+          "itemId": "ball_s7_glow"
         }
       ],
       "premium": [
@@ -92,7 +92,7 @@
       "premium": [
         {
           "type": "BallSkin",
-          "itemId": "ball_s5_wave"
+          "itemId": "ball_s7_disco"
         }
       ]
     },
@@ -116,7 +116,7 @@
       "free": [
         {
           "type": "Kit",
-          "itemId": "kit_s5_surf"
+          "itemId": "kit_s7_neon"
         }
       ],
       "premium": [
@@ -152,7 +152,7 @@
       "premium": [
         {
           "type": "Kit",
-          "itemId": "kit_s5_surf_gold"
+          "itemId": "kit_s7_neon_gold"
         }
       ]
     },
