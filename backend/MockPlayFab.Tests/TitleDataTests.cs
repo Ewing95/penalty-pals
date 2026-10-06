@@ -9,11 +9,11 @@ public class TitleDataTests(PenaltyPalsFactory factory) : IClassFixture<PenaltyP
     {
         var player = await PlayerClient.LoginAsync(factory.CreateClient());
 
-        var response = await player.PostAsync("/Client/GetTitleData", new { Keys = new[] { "config", "season_6" } });
+        var response = await player.PostAsync("/Client/GetTitleData", new { Keys = new[] { "config", "season_7" } });
 
         var data = response.GetProperty("data").GetProperty("Data");
-        Assert.Contains("season_6", data.GetProperty("config").GetString());
-        Assert.Contains("Frozen Cup", data.GetProperty("season_6").GetString());
+        Assert.Contains("season_7", data.GetProperty("config").GetString());
+        Assert.Contains("Neon Nights", data.GetProperty("season_7").GetString());
     }
 
     [Theory]

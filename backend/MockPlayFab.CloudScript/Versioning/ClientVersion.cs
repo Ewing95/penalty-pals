@@ -4,7 +4,7 @@ namespace MockPlayFab.CloudScript.Versioning;
 public readonly record struct ClientVersion(int Major, int Minor) : IComparable<ClientVersion>
 {
     /// <summary>The newest client this backend knows about.</summary>
-    public static ClientVersion Latest { get; } = new(2, 5);
+    public static ClientVersion Latest { get; } = new(2, 6);
 
     public static bool TryParse(string? value, out ClientVersion version)
     {
