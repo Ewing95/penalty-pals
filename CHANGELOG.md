@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.6.0 (in development)
+
+- Season 7 content.
+- CI runs the Unity EditMode tests.
+
 ## 2.5.3 (2026-08-25)
 
 - Celebration rewards, in events and in the shop.
