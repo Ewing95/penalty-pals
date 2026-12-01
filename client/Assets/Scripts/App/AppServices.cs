@@ -14,5 +14,6 @@ namespace PenaltyPals.App
         public static SeasonPassService SeasonPass;
         public static StoreService Store;
         public static EventService Events;
+        public static IconService Icons;
     }
 }

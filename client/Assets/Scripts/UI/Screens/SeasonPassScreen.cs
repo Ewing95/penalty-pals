@@ -48,7 +48,7 @@ namespace PenaltyPals.UI.Screens
                 return;
             }
 
-            var text = RewardPresenter.Describe(rewards[0]) + (rewards.Count > 1 ? " +" + (rewards.Count - 1) : "");
+            var text = RewardPresenter.DescribeTrack(rewards, tier.BundleFor(track));
             if (AppServices.SeasonPass.Progress.IsClaimed(track, tier.Tier))
                 UIFactory.Label(row, "✓ " + text, 34, UIFactory.Muted);
             else if (claimable)
@@ -63,7 +63,8 @@ namespace PenaltyPals.UI.Screens
             {
                 AppServices.Inventory.Refresh();
                 Router.Show(ScreenId.SeasonPass);
-                Popups.ShowRewards("Tier " + tier + " rewards", granted);
+                var bundle = AppServices.SeasonPass.Season.Tiers.Find(t => t.Tier == tier)?.BundleFor(track);
+                Popups.ShowRewards(bundle != null ? bundle.Name : "Tier " + tier + " rewards", granted, bundle?.Icon);
             }, reason =>
             {
                 Router.Show(ScreenId.SeasonPass);

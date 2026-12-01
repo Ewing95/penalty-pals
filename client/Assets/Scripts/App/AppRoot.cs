@@ -28,6 +28,7 @@ namespace PenaltyPals.App
             AppServices.SeasonPass = new SeasonPassService(backend, AppServices.CloudScript);
             AppServices.Store = new StoreService(backend);
             AppServices.Events = new EventService(backend, AppServices.CloudScript);
+            AppServices.Icons = new IconService(backend);
 
             _router.Show(ScreenId.Loading);
             Boot();

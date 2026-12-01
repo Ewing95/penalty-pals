@@ -63,6 +63,52 @@ namespace PenaltyPals.Tests
         }
 
         [Test]
+        public void Season8File_EveryBundleHasANameAndACdnIcon()
+        {
+            var path = Path.Combine(Application.dataPath, "..", "..", "backend", "title-data", "seasons", "season_8.json");
+            var season = JsonConvert.DeserializeObject<SeasonDefinition>(File.ReadAllText(path));
+
+            foreach (var tier in season.Tiers)
+            foreach (var track in new[] { "free", "premium" })
+            {
+                if ((track == "free" ? tier.Free : tier.Premium).Count < 2)
+                    continue;
+                var bundle = tier.BundleFor(track);
+                Assert.IsNotNull(bundle, "tier " + tier.Tier + " " + track);
+                StringAssert.StartsWith("icons/", bundle.Icon);
+            }
+        }
+
+        [Test]
+        public void TrackText_NamedBundle_ShowsNameAndItemCount()
+        {
+            var tier = BundleTier(@"""bundles"": { ""premium"": { ""name"": ""Champion Pack"", ""icon"": ""icons/bundle_s8_champion.png"" } }");
+
+            Assert.AreEqual("Champion Pack (3 items)", RewardPresenter.DescribeTrack(tier.Premium, tier.BundleFor("premium")));
+        }
+
+        [TestCase("")] // a season file from before 2.6
+        [TestCase(@"""bundles"": { ""premium"": { ""icon"": ""icons/bundle_s8_champion.png"" } }")] // no name
+        [TestCase(@"""bundles"": { ""free"": { ""name"": ""Wrong Track"" } }")] // the free track has one reward
+        public void TrackText_WithoutUsableBundleInfo_FallsBackToFirstRewardPlusCount(string bundles)
+        {
+            var tier = BundleTier(bundles);
+
+            Assert.IsNull(tier.BundleFor("premium"));
+            Assert.IsNull(tier.BundleFor("free"));
+            Assert.AreEqual("Kit: kit_s8_champion +2", RewardPresenter.DescribeTrack(tier.Premium, tier.BundleFor("premium")));
+        }
+
+        private static SeasonTier BundleTier(string bundles)
+        {
+            var json = @"{ ""tier"": 12,
+                ""free"": [ { ""type"": ""Coins"", ""amount"": 500 } ],
+                ""premium"": [ { ""type"": ""Kit"", ""itemId"": ""kit_s8_champion"" }, { ""type"": ""BallSkin"", ""itemId"": ""ball_s8_golden"" }, { ""type"": ""Gems"", ""amount"": 50 } ]"
+                + (bundles.Length > 0 ? ", " + bundles : "") + " }";
+            return JsonConvert.DeserializeObject<SeasonTier>(json);
+        }
+
+        [Test]
         public void XpRequired_StartsAtZeroForTierOne()
         {
             var season = new SeasonDefinition { XpPerTier = 100, Tiers = new List<SeasonTier>() };

@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using PenaltyPals.App;
 using PenaltyPals.Data;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace PenaltyPals.UI
 {
@@ -26,9 +28,12 @@ namespace PenaltyPals.UI
             UIFactory.Button(overlay, "Update", () => Application.OpenURL("https://example.com/penalty-pals/store"));
         }
 
-        public static void ShowRewards(string title, IList<Reward> rewards)
+        /// <param name="iconKey">Optional CDN key of a bundle icon. The rewards are always listed, icon or not.</param>
+        public static void ShowRewards(string title, IList<Reward> rewards, string iconKey = null)
         {
             var overlay = Overlay("Rewards");
+            if (!string.IsNullOrEmpty(iconKey))
+                AddIcon(overlay, iconKey, 256);
             UIFactory.Label(overlay, title, 64, UIFactory.Accent);
             foreach (var reward in rewards)
                 UIFactory.Label(overlay, RewardPresenter.Describe(reward), 48);
@@ -40,6 +45,36 @@ namespace PenaltyPals.UI
             var overlay = Overlay("Toast");
             UIFactory.Label(overlay, message, 48);
             UIFactory.Button(overlay, "OK", () => Object.Destroy(overlay.parent.gameObject));
+        }
+
+        // The icon arrives from the CDN a moment later. If it can't be loaded, its space is removed and the popup
+        // looks exactly like a popup without an icon.
+        private static void AddIcon(Transform parent, string key, float size)
+        {
+            var slot = UIFactory.Rect(parent, "Icon");
+            slot.gameObject.AddComponent<LayoutElement>().preferredHeight = size;
+            var image = UIFactory.Rect(slot, "Image").gameObject.AddComponent<RawImage>();
+            image.rectTransform.anchorMin = image.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+            image.rectTransform.sizeDelta = new Vector2(size, size);
+            image.enabled = false;
+
+            if (AppServices.Icons == null)
+            {
+                Object.Destroy(slot.gameObject);
+                return;
+            }
+            AppServices.Icons.Load(key, texture =>
+            {
+                if (slot == null)
+                    return; // the popup was closed before the icon arrived
+                if (texture == null)
+                {
+                    Object.Destroy(slot.gameObject);
+                    return;
+                }
+                image.texture = texture;
+                image.enabled = true;
+            });
         }
 
         private static RectTransform Overlay(string name)
