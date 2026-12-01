@@ -24,6 +24,13 @@ public static partial class TitleDataValidator
 {
     public static readonly IReadOnlyList<string> KnownRewardTypes = ["Coins", "Gems", "Kit", "BallSkin", "Celebration"];
 
+    /// <summary>
+    /// The reward types the oldest live client (2.3) can read. Seasons may only use these. Every client downloads the
+    /// whole active season: season data isn't filtered by client version, and 2.3 doesn't send one. A client that
+    /// meets a type it doesn't know stops loading. Newer types go in events gated with minClientVersion.
+    /// </summary>
+    public static readonly IReadOnlyList<string> SeasonRewardTypes = ["Coins", "Gems", "Kit", "BallSkin"];
+
     private static readonly Dictionary<string, string> ItemClassByRewardType = new()
     {
         ["Kit"] = "kit",
@@ -120,7 +127,7 @@ public static partial class TitleDataValidator
                         continue;
                     }
                     foreach (var reward in rewards)
-                        ValidateReward(reward, $"{where} {track}", catalog, options, report);
+                        ValidateReward(reward, $"{where} {track}", catalog, options, report, SeasonRewardTypes);
                 }
             }
         }
@@ -172,7 +179,9 @@ public static partial class TitleDataValidator
         }
     }
 
-    private static void ValidateReward(JsonNode? reward, string where, Dictionary<string, string> catalog, ValidatorOptions options, ValidationReport report)
+    private static void ValidateReward(
+        JsonNode? reward, string where, Dictionary<string, string> catalog, ValidatorOptions options, ValidationReport report,
+        IReadOnlyList<string>? allowedTypes = null)
     {
         var type = Text(reward?["type"]);
         if (type is null)
@@ -185,6 +194,13 @@ public static partial class TitleDataValidator
         {
             var message = $"{where}: unknown reward type '{type}'";
             (options.AllowUnknownTypes ? report.Warnings : report.Errors).Add(message);
+            return;
+        }
+
+        if (allowedTypes is not null && !allowedTypes.Contains(type))
+        {
+            report.Errors.Add($"{where}: {type} rewards can't go in a season. 2.3 and 2.4 clients can't read them and would " +
+                              "stop loading. Use an event with minClientVersion instead");
             return;
         }
 

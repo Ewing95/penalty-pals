@@ -56,6 +56,36 @@ public sealed class ContentValidatorTests : IDisposable
         Assert.Single(report.Warnings);
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)] // the escape hatch is for types the validator doesn't know yet, not for this
+    public void CelebrationInSeason_IsAnError(bool allowUnknownTypes)
+    {
+        // 2.3 and 2.4 don't know Celebration, and every client downloads the whole active season.
+        EditSeason7(s => s["tiers"]![0]!["free"]![0] = JsonNode.Parse("""{ "type": "Celebration", "itemId": "celeb_robot" }"""));
+
+        var report = TitleDataValidator.Validate(_copy, new ValidatorOptions(AllowUnknownTypes: allowUnknownTypes));
+
+        Assert.Contains(report.Errors, e => e.Contains("Celebration rewards can't go in a season"));
+    }
+
+    [Fact]
+    public void SeveralRewardsInOneTier_IsValid()
+    {
+        // A bundle is a tier track with several rewards. Every live client grants and shows them all.
+        EditSeason7(s => s["tiers"]![11]!["premium"] = JsonNode.Parse("""
+            [
+              { "type": "Kit", "itemId": "kit_s7_neon_gold" },
+              { "type": "BallSkin", "itemId": "ball_s7_glow" },
+              { "type": "Gems", "amount": 50 }
+            ]
+            """));
+
+        var report = TitleDataValidator.Validate(_copy);
+
+        Assert.Empty(report.Errors);
+    }
+
     [Fact]
     public void ItemMissingFromCatalog_IsAnError()
     {
