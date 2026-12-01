@@ -41,6 +41,9 @@ public static partial class TitleDataValidator
     [GeneratedRegex(@"^\d+\.\d+$")]
     private static partial Regex VersionPattern();
 
+    [GeneratedRegex(@"^icons/[a-z0-9_]+\.png$")]
+    private static partial Regex IconKeyPattern();
+
     public static ValidationReport Validate(string root, ValidatorOptions? options = null)
     {
         options ??= new ValidatorOptions();
@@ -129,9 +132,51 @@ public static partial class TitleDataValidator
                     foreach (var reward in rewards)
                         ValidateReward(reward, $"{where} {track}", catalog, options, report, SeasonRewardTypes);
                 }
+
+                ValidateBundles(tier, where, root, report);
             }
         }
         return seasonIds;
+    }
+
+    /// <summary>
+    /// Optional name and icon for a track that gives several rewards, shown by 2.6 and newer (older clients ignore
+    /// the field): <c>"bundles": { "premium": { "name": "Champion Pack", "icon": "icons/bundle_s8_champion.png" } }</c>.
+    /// The icon is downloaded from the CDN, so it must be uploaded before the season is published. In the repo the
+    /// CDN is the cdn folder next to title-data; elsewhere that check is skipped.
+    /// </summary>
+    private static void ValidateBundles(JsonNode? tier, string where, string root, ValidationReport report)
+    {
+        if (tier?["bundles"] is null)
+            return;
+        if (tier["bundles"] is not JsonObject bundles)
+        {
+            report.Errors.Add($"{where}: 'bundles' must be an object");
+            return;
+        }
+
+        var cdn = Path.Combine(root, "..", "cdn");
+        foreach (var (track, info) in bundles)
+        {
+            var at = $"{where} bundles.{track}";
+            if (track is not ("free" or "premium"))
+            {
+                report.Errors.Add($"{at}: the track must be free or premium");
+                continue;
+            }
+            if ((tier[track] as JsonArray)?.Count is not > 1)
+                report.Errors.Add($"{at}: a bundle needs at least two rewards in '{track}'");
+            if (string.IsNullOrWhiteSpace(Text(info?["name"])))
+                report.Errors.Add($"{at}: name is missing");
+
+            var icon = Text(info?["icon"]);
+            if (icon is null)
+                continue; // optional: 2.6 shows the name without an icon
+            if (!IconKeyPattern().IsMatch(icon))
+                report.Errors.Add($"{at}: icon '{icon}' must look like icons/bundle_s8_champion.png");
+            else if (Directory.Exists(cdn) && !File.Exists(Path.Combine(cdn, icon)))
+                report.Errors.Add($"{at}: {icon} is not in the cdn folder. Upload the icon before publishing the season");
+        }
     }
 
     private static void ValidateConfig(string root, HashSet<string> seasonIds, ValidationReport report)
