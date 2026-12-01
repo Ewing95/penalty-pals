@@ -10,6 +10,8 @@ internal sealed record GetCatalogItemsRequest(string? CatalogVersion);
 
 internal sealed record PurchaseItemRequest(string? ItemId, string? VirtualCurrency, int Price, string? CatalogVersion);
 
+internal sealed record GetContentDownloadUrlRequest(string? Key, string? HttpMethod, bool? ThruCDN);
+
 internal sealed record ExecuteCloudScriptRequest(string? FunctionName, JsonElement? FunctionParameter, bool GeneratePlayStreamEvent);
 
 internal sealed record SetTitleDataRequest(string Key, string Value);

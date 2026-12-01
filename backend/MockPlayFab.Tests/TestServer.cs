@@ -10,6 +10,8 @@ public static class RepoPaths
 {
     public static string TitleData { get; } = Find("backend/title-data");
 
+    public static string Cdn { get; } = Find("backend/cdn");
+
     private static string Find(string relative)
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
@@ -32,6 +34,7 @@ public sealed class PenaltyPalsFactory : WebApplicationFactory<Program>
     {
         builder.UseSetting("Storage:Path", _dbPath);
         builder.UseSetting("TitleData:Path", RepoPaths.TitleData);
+        builder.UseSetting("Content:Path", RepoPaths.Cdn);
         builder.UseSetting("Admin:Key", AdminKey);
     }
 

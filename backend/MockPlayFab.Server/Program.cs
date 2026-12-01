@@ -34,6 +34,7 @@ app.UsePlayFabErrors();
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 app.MapClientEndpoints();
 app.MapCloudScriptEndpoint();
+app.MapContentEndpoints();
 app.MapAdminEndpoints();
 
 app.Run();
