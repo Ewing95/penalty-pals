@@ -2,6 +2,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Data.Sqlite;
 
 namespace MockPlayFab.Tests;
 
@@ -37,6 +38,9 @@ public sealed class PenaltyPalsFactory : WebApplicationFactory<Program>
     protected override void Dispose(bool disposing)
     {
         base.Dispose(disposing);
+        // Pooled SQLite connections keep the file open after the server stops. Windows can't delete an open file,
+        // so without this every test class fails its cleanup there (macOS and Linux don't mind).
+        SqliteConnection.ClearAllPools();
         foreach (var suffix in new[] { "", "-wal", "-shm" })
             File.Delete(_dbPath + suffix);
     }
