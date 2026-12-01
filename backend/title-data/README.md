@@ -44,6 +44,30 @@ The player gets all of them with one claim, and the reward popup lists them all.
 Put the main item first: the season pass row shows the first reward and "+2". There is no `Bundle` reward type,
 because older clients would stop loading.
 
+### Bundle name and icon (2.6 and newer)
+
+A bundle can also have a name and an icon. Add them to the tier, next to the tracks:
+
+```json
+"bundles": {
+  "premium": { "name": "Champion Pack", "icon": "icons/bundle_s8_champion.png" }
+}
+```
+
+2.6 shows the name on the season pass ("Champion Pack (3 items)") and the icon in the reward popup. Older apps ignore
+both and show the rewards as before. If the icon can't be downloaded, 2.6 shows the popup without it.
+
+Shipping a new icon needs no app release:
+
+1. Get the 512 × 512 PNG from Art. Name it in lowercase with no spaces, like `bundle_s9_keeper.png`.
+2. Upload it to the PlayFab CDN (Content > File Management) as `icons/bundle_s9_keeper.png`, and put the same file
+   in `backend/cdn/icons/` in the repo.
+3. Point the bundle at it and run the validator. It checks the name, the icon key, and that the icon is in
+   `backend/cdn`.
+
+To replace an icon, upload a new file with a new name and update the season: players may already have the old one
+cached.
+
 ## "Unknown reward type"
 
 The validator only knows the types above. For the 2.2 hotfix we published with `--allow-unknown-types`. Ask Sam before

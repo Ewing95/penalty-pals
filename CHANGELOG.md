@@ -8,6 +8,8 @@
 - Backend: a season reward is granted once, even when the client retries while the first grant is still running.
   A premium pass bought during a slow claim is no longer lost.
 - Validator: seasons only use reward types every live client can read.
+- Bundles can have a name and an icon. Icons come from the CDN, so new ones need no app release; older apps ignore
+  them.
 
 ## 2.5.3 (2026-08-25)
 

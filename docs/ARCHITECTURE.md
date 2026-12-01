@@ -18,6 +18,8 @@ follow PlayFab's, so the client code is the same against both.
   request times out.
 - `AppServices` gives screens access to the services.
 - Shop purchases go through `StoreService`.
+- `IconService` (2.6) downloads bundle icons from the PlayFab CDN: `GetContentDownloadUrl` gives a link, then it
+  fetches the PNG. If that fails, screens show text, so a missing icon never blocks anything.
 - Title data is read once at boot. The season definition is parsed with Newtonsoft, the config with JsonUtility.
 
 ## Backend
@@ -32,7 +34,9 @@ follow PlayFab's, so the client code is the same against both.
 - Premium pass: `UnlockPremiumPass` (2.5) takes the gems and unlocks the premium track. 2.3 and 2.4 still buy the pass
   through `/Client/PurchaseItem` (`LegacyStoreManager`), so its premium-pass branch stays until those versions are gone.
 - A season tier can give several rewards at once (a bundle). They're granted together, once, and every client
-  version lists them all.
+  version lists them all. An optional `bundles` field gives a bundle a name and an icon, which 2.6 shows.
+- Files players download, like bundle icons, live on the PlayFab CDN. Locally that's `backend/cdn`, served at
+  `/Content`.
 
 ## Client versions
 
