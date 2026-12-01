@@ -1,7 +1,11 @@
 using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using Newtonsoft.Json;
 using NUnit.Framework;
 using PenaltyPals.Data;
+using PenaltyPals.UI;
+using UnityEngine;
 
 namespace PenaltyPals.Tests
 {
@@ -41,6 +45,21 @@ namespace PenaltyPals.Tests
             Assert.AreEqual("season_7", season.SeasonId);
             Assert.AreEqual(1, season.Tiers.Count);
             Assert.AreEqual(100, season.Tiers[0].Free[0].Amount);
+        }
+
+        [Test]
+        public void Season8File_BundleTiersParse_AndEveryRewardCanBeShown()
+        {
+            // The real content file. A bundle is a tier track with several rewards; the reward popup lists each one
+            // through RewardPresenter, which throws on anything it can't show.
+            var path = Path.Combine(Application.dataPath, "..", "..", "backend", "title-data", "seasons", "season_8.json");
+            var season = JsonConvert.DeserializeObject<SeasonDefinition>(File.ReadAllText(path));
+
+            var bundles = season.Tiers.SelectMany(t => new[] { t.Free, t.Premium }).Where(rewards => rewards.Count > 1).ToList();
+
+            Assert.GreaterOrEqual(bundles.Count, 2);
+            foreach (var reward in bundles.SelectMany(rewards => rewards))
+                Assert.IsNotEmpty(RewardPresenter.Describe(reward));
         }
 
         [Test]
