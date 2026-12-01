@@ -4,6 +4,10 @@
 
 - Season 7 content.
 - CI runs the Unity EditMode tests.
+- Season 8 "Golden Goals", with bundle tiers: several rewards in one tier. Works on every client version.
+- Backend: a season reward is granted once, even when the client retries while the first grant is still running.
+  A premium pass bought during a slow claim is no longer lost.
+- Validator: seasons only use reward types every live client can read.
 
 ## 2.5.3 (2026-08-25)
 

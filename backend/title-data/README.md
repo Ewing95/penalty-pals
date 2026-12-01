@@ -13,6 +13,10 @@ Each file here becomes a PlayFab title data key: `config.json` → `config`, `ev
 
 The season's `startsAt`/`endsAt` only drive the countdown in the client. The season changes when `activeSeasonId` does.
 
+**Don't switch `activeSeasonId` back once a season has started.** A player's progress from another season is dropped
+the first time they play the active one, so switching back and forth wipes XP and claims. If a live season file is
+wrong, publish a fixed copy of it instead.
+
 ## Reward types
 
 | Type | Needs |
@@ -20,7 +24,25 @@ The season's `startsAt`/`endsAt` only drive the countdown in the client. The sea
 | `Coins`, `Gems` | `amount` |
 | `Kit`, `BallSkin`, `Celebration` | `itemId` from the catalog, with the matching item class |
 
-Celebrations only go in events with `"minClientVersion": "2.5"`. Older clients can't show them.
+Celebrations only go in events with `"minClientVersion": "2.5"`. Older clients can't show them, and a client that
+meets a reward type it doesn't know stops loading. Seasons can't be hidden from old clients, so seasons only use
+`Coins`, `Gems`, `Kit` and `BallSkin`. The validator checks this.
+
+## Bundles
+
+A bundle is a tier that gives several rewards at once: list them all in the track.
+
+```json
+"premium": [
+  { "type": "Kit", "itemId": "kit_s8_champion" },
+  { "type": "BallSkin", "itemId": "ball_s8_golden" },
+  { "type": "Gems", "amount": 50 }
+]
+```
+
+The player gets all of them with one claim, and the reward popup lists them all. This works on every client version.
+Put the main item first: the season pass row shows the first reward and "+2". There is no `Bundle` reward type,
+because older clients would stop loading.
 
 ## "Unknown reward type"
 
