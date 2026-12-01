@@ -98,7 +98,13 @@
           "type": "Coins",
           "amount": 300
         }
-      ]
+      ],
+      "bundles": {
+        "premium": {
+          "name": "Trophy Pack",
+          "icon": "icons/bundle_s8_trophy.png"
+        }
+      }
     },
     {
       "tier": 7,
@@ -132,7 +138,13 @@
           "type": "Gems",
           "amount": 20
         }
-      ]
+      ],
+      "bundles": {
+        "free": {
+          "name": "Starter Pack",
+          "icon": "icons/bundle_s8_starter.png"
+        }
+      }
     },
     {
       "tier": 9,
@@ -200,7 +212,13 @@
           "type": "Gems",
           "amount": 50
         }
-      ]
+      ],
+      "bundles": {
+        "premium": {
+          "name": "Champion Pack",
+          "icon": "icons/bundle_s8_champion.png"
+        }
+      }
     }
   ]
 }
