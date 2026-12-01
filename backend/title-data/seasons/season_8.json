@@ -1,9 +1,9 @@
 {
-  "seasonId": "season_6",
-  "name": "Frozen Cup",
-  "startsAt": "2026-08-06T00:00:00Z",
-  "endsAt": "2026-10-01T00:00:00Z",
-  "premiumPassItemId": "premium_pass_s6",
+  "seasonId": "season_8",
+  "name": "Golden Goals",
+  "startsAt": "2026-11-26T00:00:00Z",
+  "endsAt": "2027-01-21T00:00:00Z",
+  "premiumPassItemId": "premium_pass_s8",
   "xpPerTier": 100,
   "tiers": [
     {
@@ -56,7 +56,7 @@
       "free": [
         {
           "type": "BallSkin",
-          "itemId": "ball_s6_frost"
+          "itemId": "ball_s8_spark"
         }
       ],
       "premium": [
@@ -92,7 +92,11 @@
       "premium": [
         {
           "type": "BallSkin",
-          "itemId": "ball_s6_aurora"
+          "itemId": "ball_s8_trophy"
+        },
+        {
+          "type": "Coins",
+          "amount": 300
         }
       ]
     },
@@ -116,7 +120,11 @@
       "free": [
         {
           "type": "Kit",
-          "itemId": "kit_s6_ice"
+          "itemId": "kit_s8_goals"
+        },
+        {
+          "type": "Coins",
+          "amount": 200
         }
       ],
       "premium": [
@@ -152,7 +160,7 @@
       "premium": [
         {
           "type": "Kit",
-          "itemId": "kit_s6_ice_gold"
+          "itemId": "kit_s8_goals_gold"
         }
       ]
     },
@@ -180,6 +188,14 @@
         }
       ],
       "premium": [
+        {
+          "type": "Kit",
+          "itemId": "kit_s8_champion"
+        },
+        {
+          "type": "BallSkin",
+          "itemId": "ball_s8_golden"
+        },
         {
           "type": "Gems",
           "amount": 50
